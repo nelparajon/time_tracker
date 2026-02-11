@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Ardalis.Result" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TimeTracker.Core\TimeTracker.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Projects\Delete\" />
+    <Folder Include="Projects\Get\" />
+    <Folder Include="Projects\List\" />
+    <Folder Include="Projects\Update\" />
+  </ItemGroup>
+
+</Project>

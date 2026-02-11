@@ -1,0 +1,28 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".template.config/template.json" />
+    <File Path="CleanArchitecture.nuspec" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/src/">
+    <File Path="appsettings.json" />
+    <Project Path="src/TimeTracker.Core/TimeTracker.Core.csproj" />
+    <Project Path="src/TimeTracker.Infrastructure/TimeTracker.Infrastructure.csproj" />
+    <Project Path="src/TimeTracker.UseCases/TimeTracker.UseCases.csproj" />
+    <Project Path="TimeTracker.CLI/TimeTracker.CLI.csproj" Id="7678b32b-e0a8-4389-99b2-6598404d10aa" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TimeTracker.FunctionalTests/TimeTracker.FunctionalTests.csproj" />
+    <Project Path="tests/TimeTracker.IntegrationTests/TimeTracker.IntegrationTests.csproj">
+      <BuildDependency Project="src/TimeTracker.Infrastructure/TimeTracker.Infrastructure.csproj" />
+    </Project>
+    <Project Path="tests/TimeTracker.UnitTests/TimeTracker.UnitTests.csproj" />
+  </Folder>
+</Solution>
