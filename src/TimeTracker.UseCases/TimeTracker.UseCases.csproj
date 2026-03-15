@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <PackageReference Include="Ardalis.Result" />
+    <PackageReference Include="MediatR" />
   </ItemGroup>
 
   <ItemGroup>
@@ -9,9 +10,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Clients\Delete\" />
+    <Folder Include="Clients\Update\" />
     <Folder Include="Projects\Delete\" />
-    <Folder Include="Projects\Get\" />
-    <Folder Include="Projects\List\" />
     <Folder Include="Projects\Update\" />
   </ItemGroup>
 

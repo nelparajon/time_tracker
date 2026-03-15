@@ -1,33 +1,30 @@
-﻿using TimeTracker.Core.IRepositories;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
 using TimeTracker.Infrastructure.Data;
+using TimeTracker.Infrastructure.Data.Queries;
+using TimeTracker.Core.IRepositories;
 using TimeTracker.Infrastructure.Repositories;
 
-
 namespace TimeTracker.Infrastructure;
+
 public static class InfrastructureServiceExtensions
 {
   public static IServiceCollection AddInfrastructureServices(
     this IServiceCollection services,
-    ConfigurationManager config,
-    ILogger logger)
+    IConfiguration configuration)
   {
-    // Try to get connection strings:
-    // 1. "SqliteConnection" - fallback to SQLite
-    string? connectionString = config.GetConnectionString("SqliteConnection");
-    Guard.Against.Null(connectionString);
+    var connectionString = configuration.GetConnectionString("Sqlite")
+      ?? throw new InvalidOperationException("La cadena de conexión 'Sqlite' no está configurada.");
 
     services.AddDbContext<AppDbContext>((provider, options) =>
     {
       options.UseSqlite(connectionString);
     });
 
-    services.AddScoped<IProjectRepository, RepositoryProject>();
-
-    
-    if (logger.IsEnabled(LogLevel.Information))
-    {
-      logger.Log(LogLevel.Information, default, "RepositoryProject services registered in Infrastructure", null, (state, ex) => state);
-    }
+    services.AddScoped<IProjectRepository, ProjectRepository>();
+    services.AddScoped<IClientRepository, ClientRepository>();
+    services.AddScoped<IClientsQueryRepositories, ClientsQuery>();
 
     return services;
   }

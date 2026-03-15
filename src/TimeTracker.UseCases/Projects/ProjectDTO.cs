@@ -2,4 +2,16 @@
 using TimeTracker.Core.Sessions;
 
 namespace TimeTracker.UseCases.Projects;
-public record ProjectDto(Guid ProjectId, ProjectName Name, string Description, IReadOnlyCollection<TimeSession> TimeSessions);
+
+public record TimeSessionDto(
+  Guid Id,
+  DateTimeOffset StartedAt,
+  DateTimeOffset EndedAt,
+  TimeSpan Duration);
+
+public record ProjectDto(
+  Guid ProjectId,
+  string Name,
+  string? Description,
+  string ClientName,
+  IReadOnlyCollection<TimeSessionDto> TimeSessions);

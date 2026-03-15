@@ -8,15 +8,14 @@ namespace TimeTracker.Core.IRepositories;
 public interface IClientRepository
 {
 
-  Task<Client?> GetByIdAsync(Guid clientId);
+  Task<Client?> GetByIdAsync(Guid clientId, CancellationToken cancellationToken);
 
   Task AddAsync(Client client, CancellationToken cancellationToken);
 
-  Task UpdateAsync(Client client);
+  Task UpdateAsync(Client client, CancellationToken cancellationToken);
 
-  Task DeleteAsync(Guid clientId);
+  Task DeleteAsync(Guid clientId, CancellationToken cancellationToken);
 
-  Task<IEnumerable<Client>> GetAllAsync();
 
 
 

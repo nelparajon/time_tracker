@@ -12,8 +12,7 @@ public class RunningSession
 
   private RunningSession() { }
 
-  public static RunningSession Start(DateTimeOffset now)
-      => new(now);
+  public static RunningSession Start(DateTimeOffset now) => new(now);
 
   private RunningSession(DateTimeOffset startedAt)
   {
@@ -24,30 +23,30 @@ public class RunningSession
 
   public void Pause(DateTimeOffset now)
   {
-    Accumulated += now - RunningSince!.Value;
+    if (RunningSince is null)
+      throw new InvalidOperationException("La sesión ya está pausada.");
+
+    Accumulated += now - RunningSince.Value;
     RunningSince = null;
   }
 
   public void Resume(DateTimeOffset now)
   {
+    if (RunningSince.HasValue)
+      throw new InvalidOperationException("La sesión ya está en marcha.");
+
     RunningSince = now;
   }
 
   public TimeSpan CurrentDuration(DateTimeOffset now) =>
-      RunningSince.HasValue
-          ? Accumulated + (now - RunningSince.Value)
-          : Accumulated;
+    RunningSince.HasValue
+      ? Accumulated + (now - RunningSince.Value)
+      : Accumulated;
 
-  public TimeSession Stop(DateTimeOffset now)
+  public TimeSession Stop(DateTimeOffset now, Guid projectId)
   {
     var duration = CurrentDuration(now);
-
-    return TimeSession.Create(
-      Guid.Empty,
-        StartedAt,
-        now,
-        duration
-    );
+    return TimeSession.Create(projectId, StartedAt, now, duration);
   }
 }
 

@@ -3,7 +3,9 @@
 namespace TimeTracker.UseCases.Projects.Create;
 
 /// <summary>
-/// Create a new Project.
+/// Crea un nuevo proyecto, opcionalmente asociado a un cliente.
 /// </summary>
-/// <param name="Name"></param>
-public record CreateProjectCommand(ProjectName Name, string? Description);
+public record CreateProjectCommand(
+  ProjectName Name,
+  string? Description,
+  Guid? ClientId = null) : IRequest<Project>;

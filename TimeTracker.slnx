@@ -4,6 +4,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Folder Name="/Elementos de la solución/" />
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
     <File Path=".template.config/template.json" />
@@ -20,9 +21,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/TimeTracker.FunctionalTests/TimeTracker.FunctionalTests.csproj" />
-    <Project Path="tests/TimeTracker.IntegrationTests/TimeTracker.IntegrationTests.csproj">
-      <BuildDependency Project="src/TimeTracker.Infrastructure/TimeTracker.Infrastructure.csproj" />
-    </Project>
-    <Project Path="tests/TimeTracker.UnitTests/TimeTracker.UnitTests.csproj" />
   </Folder>
+  <Project Path="TimeTracker.UI/TimeTracker.UI.csproj" />
 </Solution>

@@ -5,11 +5,15 @@ using TimeTracker.Core.Projects;
 
 namespace TimeTracker.Core.Clients;
 
-public class Client
+public class Client : IAggregateRoot
 {
   public Guid Id { get; private set; } = Guid.NewGuid();
-  public string ClientName { get; set; } = null!;
-  public List<Project> Projects { get; set; } = new List<Project>();
+  public string ClientName { get; private set; } = null!;
+
+  private readonly List<Project> _projects = new();
+  public IReadOnlyCollection<Project> Projects => _projects.AsReadOnly();
+
+  private Client() { } // EF Core
 
   public Client(string clientName)
   {
@@ -19,9 +23,11 @@ public class Client
     ClientName = clientName;
   }
 
-  public void AddProject(Project project)
+  public void Rename(string newName)
   {
-    Projects.Add(project);
-  }
+    if (string.IsNullOrWhiteSpace(newName))
+      throw new ArgumentException("El nombre no puede ser vacío.", nameof(newName));
 
+    ClientName = newName;
+  }
 }

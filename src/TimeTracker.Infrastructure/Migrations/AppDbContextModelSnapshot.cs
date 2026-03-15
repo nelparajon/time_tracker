@@ -39,22 +39,21 @@ namespace TimeTracker.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid>("ClientId")
+                    b.Property<Guid?>("ClientId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ClientId1")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasMaxLength(500)
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.HasKey("ProjectId");
 
                     b.HasIndex("ClientId");
+
+                    b.HasIndex("ClientId1");
 
                     b.ToTable("Projects");
                 });
@@ -87,9 +86,61 @@ namespace TimeTracker.Infrastructure.Migrations
             modelBuilder.Entity("TimeTracker.Core.Projects.Project", b =>
                 {
                     b.HasOne("TimeTracker.Core.Clients.Client", null)
-                        .WithMany("Projects")
+                        .WithMany()
                         .HasForeignKey("ClientId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("TimeTracker.Core.Clients.Client", null)
+                        .WithMany("Projects")
+                        .HasForeignKey("ClientId1");
+
+                    b.OwnsOne("TimeTracker.Core.Projects.ProjectName", "Name", b1 =>
+                        {
+                            b1.Property<Guid>("ProjectId")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasMaxLength(200)
+                                .HasColumnType("TEXT")
+                                .HasColumnName("Name");
+
+                            b1.HasKey("ProjectId");
+
+                            b1.ToTable("Projects");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProjectId");
+                        });
+
+                    b.OwnsOne("TimeTracker.Core.Sessions.RunningSession", "CurrentSession", b1 =>
+                        {
+                            b1.Property<Guid>("ProjectId")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<TimeSpan>("Accumulated")
+                                .HasColumnType("TEXT")
+                                .HasColumnName("Session_Accumulated");
+
+                            b1.Property<DateTimeOffset?>("RunningSince")
+                                .HasColumnType("TEXT")
+                                .HasColumnName("Session_RunningSince");
+
+                            b1.Property<DateTimeOffset>("StartedAt")
+                                .HasColumnType("TEXT")
+                                .HasColumnName("Session_StartedAt");
+
+                            b1.HasKey("ProjectId");
+
+                            b1.ToTable("Projects");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProjectId");
+                        });
+
+                    b.Navigation("CurrentSession");
+
+                    b.Navigation("Name")
                         .IsRequired();
                 });
 

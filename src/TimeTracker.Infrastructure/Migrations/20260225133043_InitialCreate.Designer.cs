@@ -11,7 +11,7 @@ using TimeTracker.Infrastructure.Data;
 namespace TimeTracker.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260211122740_InitialCreate")]
+    [Migration("20260225133043_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -46,7 +46,6 @@ namespace TimeTracker.Infrastructure.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");
 

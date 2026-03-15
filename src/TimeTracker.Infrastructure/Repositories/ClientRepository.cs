@@ -16,9 +16,9 @@ public class ClientRepository : IClientRepository
   {
       _dbContext = dbContext;
   }
-  public Task<Client?> GetByIdAsync(Guid clientId)
+  public Task<Client?> GetByIdAsync(Guid clientId, CancellationToken ct)
   {
-      throw new NotImplementedException();
+      return _dbContext.Clients.FirstOrDefaultAsync(c => c.Id == clientId);
   }
 
   public Task AddAsync(Client client, CancellationToken ct)
@@ -27,18 +27,20 @@ public class ClientRepository : IClientRepository
       return _dbContext.SaveChangesAsync(ct);
   }
 
-  public Task UpdateAsync(Client client)
+  public Task UpdateAsync(Client client, CancellationToken ct)
   {
-      throw new NotImplementedException();
+      _dbContext.Clients.Update(client);
+      return _dbContext.SaveChangesAsync(ct);
   }
 
-  public Task DeleteAsync(Guid clientId)
+  public async Task DeleteAsync(Guid clientId, CancellationToken ct)
   {
-      throw new NotImplementedException();
-  }
+    var client = await GetByIdAsync(clientId, ct);
 
-  public Task<IEnumerable<Client>> GetAllAsync()
-  {
-      throw new NotImplementedException();
+    if (client is null)
+      return;
+
+    _dbContext.Clients.Remove(client);
+    await _dbContext.SaveChangesAsync(ct);
   }
 }

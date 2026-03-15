@@ -9,12 +9,16 @@ namespace TimeTracker.Core.IRepositories;
 public interface IProjectRepository
 {
 
-  Task<Project?> GetByIdAsync(Guid projectId);
-  Task AddAsync(Project project);
+  Task<Project?> GetByIdAsync(Guid projectId, CancellationToken ct);
+  Task AddAsync(Project project, CancellationToken ct);
 
-  Task DeleteAsync(Guid projectId);
+  Task DeleteAsync(Guid projectId, CancellationToken ct);
 
-  Task UpdateAsync(Project project);
+  Task UpdateAsync(Project project, CancellationToken ct);
+
+  Task<IEnumerable<Project>> GetAllAsync(CancellationToken ct);
+
+  Task AddClientToProject(Guid projectId, Guid clientId, CancellationToken ct);
 
 
 }
