@@ -1,0 +1,12 @@
+﻿global using FluentAssertions;
+global using Microsoft.Data.Sqlite;
+global using Microsoft.EntityFrameworkCore;
+global using TimeTracker.Core.Clients;
+global using TimeTracker.Core.IRepositories;
+global using TimeTracker.Core.Projects;
+global using TimeTracker.Infrastructure.Data;
+global using TimeTracker.Infrastructure.Repositories;
+global using TimeTracker.UseCases.Projects;
+global using TimeTracker.UseCases.Projects.Create;
+global using TimeTracker.UseCases.Projects.List;
+global using Xunit;

@@ -148,6 +148,26 @@ View → ViewModel → UseCase → Repository → Domain
 
 ---
 
+# Solution Structure
+
+The repository contains a single .NET solution.
+
+Solution file:
+
+TimeTracker.slnx
+
+Location:
+
+Repository root.
+
+Agents analyzing the project should use this solution file to discover all projects and dependencies.
+
+If the solution file needs to be located dynamically, search for:
+
+*.slnx
+
+---
+
 # Time Tracking Rules
 
 A TimeEntry represents a time interval.

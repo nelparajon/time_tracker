@@ -1,0 +1,9 @@
+﻿global using FluentAssertions;
+global using NSubstitute;
+global using TimeTracker.Core.Clients;
+global using TimeTracker.Core.IRepositories;
+global using TimeTracker.Core.Projects;
+global using TimeTracker.UseCases.Projects;
+global using TimeTracker.UseCases.Projects.Create;
+global using TimeTracker.UseCases.Projects.List;
+global using Xunit;

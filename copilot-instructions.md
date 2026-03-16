@@ -165,6 +165,11 @@ Guidelines:
 
 Testing is split into three projects.
 
+Using TestDbContextFactory as public class. If this class doesn't exist, create it. 
+With.
+1. new SqliteConnection("DataSource=:memory:");
+2. Make the connection open while testing.
+
 TimeTracker.Unit.Tests
 
 * Test domain entities
@@ -248,3 +253,16 @@ If EndTime is null, the timer is running.
 Duration is calculated from StartTime and EndTime.
 
 Only one active TimeEntry should exist per task.
+
+---
+# Solution modifications
+
+When changes to the solution are required:
+
+Do not execute PowerShell scripts to manipulate the solution structure.
+
+Use dotnet CLI commands instead.
+
+Show the command before executing it.
+
+If unsure about the solution structure, search the repository for the solution file before generating commands.
