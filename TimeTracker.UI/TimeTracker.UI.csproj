@@ -25,9 +25,21 @@
     </PackageReference>
 
     <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="appsettings.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\TimeTracker.Infrastructure\TimeTracker.Infrastructure.csproj" />
     <ProjectReference Include="..\src\TimeTracker.UseCases\TimeTracker.UseCases.csproj" />
   </ItemGroup>
 

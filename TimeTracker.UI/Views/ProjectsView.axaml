@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TimeTracker.UI.ViewModels"
+             xmlns:dto="using:TimeTracker.UseCases.Projects"
+             x:Class="TimeTracker.UI.Views.ProjectsView"
+             x:DataType="vm:ProjectsViewModel">
+
+  <DockPanel Margin="16" LastChildFill="True">
+
+    <TextBlock DockPanel.Dock="Top"
+               Text="Projects"
+               FontSize="24"
+               FontWeight="Bold"
+               Margin="0 0 0 16" />
+
+    <!-- Create project form -->
+    <Border DockPanel.Dock="Top"
+            Padding="12"
+            CornerRadius="4"
+            Margin="0 0 0 12">
+      <StackPanel Spacing="8">
+        <TextBlock Text="New Project" FontWeight="SemiBold" />
+        <TextBox Watermark="Project name"
+                 Text="{Binding NewProjectName}" />
+        <TextBox Watermark="Description (optional)"
+                 Text="{Binding NewProjectDescription}" />
+        <Button Content="Create Project"
+                Command="{Binding AddProjectCommand}"
+                HorizontalAlignment="Left" />
+      </StackPanel>
+    </Border>
+
+    <!-- Status messages -->
+    <TextBlock DockPanel.Dock="Top"
+               Text="{Binding ErrorMessage}"
+               Foreground="Red"
+               IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+               Margin="0 0 0 4" />
+    <TextBlock DockPanel.Dock="Top"
+               Text="{Binding SuccessMessage}"
+               Foreground="Green"
+               IsVisible="{Binding SuccessMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+               Margin="0 0 0 4" />
+    <ProgressBar DockPanel.Dock="Top"
+                 IsIndeterminate="True"
+                 IsVisible="{Binding IsBusy}"
+                 Margin="0 0 0 8" />
+
+    <!-- List header with refresh -->
+    <DockPanel DockPanel.Dock="Top" Margin="0 0 0 8">
+      <Button DockPanel.Dock="Right"
+              Content="Refresh"
+              Command="{Binding LoadProjectsCommand}" />
+      <TextBlock Text="All Projects"
+                 FontWeight="SemiBold"
+                 VerticalAlignment="Center" />
+    </DockPanel>
+
+    <!-- Project list -->
+    <ListBox ItemsSource="{Binding Projects}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="dto:ProjectDto">
+          <StackPanel Margin="4" Spacing="2">
+            <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+            <TextBlock Text="{Binding Description}"
+                       IsVisible="{Binding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       Foreground="Gray"
+                       FontSize="12" />
+            <TextBlock Text="{Binding ClientName, StringFormat='Client: {0}'}"
+                       IsVisible="{Binding ClientName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       Foreground="Gray"
+                       FontSize="12" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+  </DockPanel>
+
+</UserControl>

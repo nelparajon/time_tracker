@@ -16,6 +16,8 @@ public interface IClientRepository
 
   Task DeleteAsync(Guid clientId, CancellationToken cancellationToken);
 
+  Task<IEnumerable<Client>> GetAllAsync(CancellationToken cancellationToken);
+
 
 
 

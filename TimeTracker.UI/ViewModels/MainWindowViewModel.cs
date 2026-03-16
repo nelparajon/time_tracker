@@ -1,16 +1,12 @@
-﻿using TimeTracker.Core;
-using System.Collections.ObjectModel;
-using TimeTracker.Core.Projects;
-
-namespace TimeTracker.UI.ViewModels;
+﻿namespace TimeTracker.UI.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    public ObservableCollection<Project> Projects { get; } = new ObservableCollection<Project>();
+  public ProjectsViewModel ProjectsViewModel { get; }
 
-  public MainWindowViewModel()
+  public MainWindowViewModel(ProjectsViewModel projectsViewModel)
   {
-    
+    ProjectsViewModel = projectsViewModel;
   }
-
 }
+

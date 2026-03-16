@@ -1,9 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using TimeTracker.Core.Clients;
+﻿using TimeTracker.Core.Clients;
 using TimeTracker.Core.IRepositories;
 using TimeTracker.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace TimeTracker.Infrastructure.Repositories;
 
@@ -14,23 +13,21 @@ public class ClientRepository : IClientRepository
 
   public ClientRepository(AppDbContext dbContext)
   {
-      _dbContext = dbContext;
+    _dbContext = dbContext;
   }
-  public Task<Client?> GetByIdAsync(Guid clientId, CancellationToken ct)
-  {
-      return _dbContext.Clients.FirstOrDefaultAsync(c => c.Id == clientId);
-  }
+  public Task<Client?> GetByIdAsync(Guid clientId, CancellationToken cancellationToken) =>
+      _dbContext.Clients.FirstOrDefaultAsync(c => c.Id == clientId, cancellationToken);
 
   public Task AddAsync(Client client, CancellationToken ct)
   {
-      _dbContext.Clients.Add(client);
-      return _dbContext.SaveChangesAsync(ct);
+    _dbContext.Clients.Add(client);
+    return _dbContext.SaveChangesAsync(ct);
   }
 
   public Task UpdateAsync(Client client, CancellationToken ct)
   {
-      _dbContext.Clients.Update(client);
-      return _dbContext.SaveChangesAsync(ct);
+    _dbContext.Clients.Update(client);
+    return _dbContext.SaveChangesAsync(ct);
   }
 
   public async Task DeleteAsync(Guid clientId, CancellationToken ct)
@@ -43,4 +40,7 @@ public class ClientRepository : IClientRepository
     _dbContext.Clients.Remove(client);
     await _dbContext.SaveChangesAsync(ct);
   }
+
+  public async Task<IEnumerable<Client>> GetAllAsync(CancellationToken cancellationToken) =>
+    await _dbContext.Clients.ToListAsync(cancellationToken);
 }

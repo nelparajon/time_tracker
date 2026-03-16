@@ -10,8 +10,8 @@ public record TimeSessionDto(
   TimeSpan Duration);
 
 public record ProjectDto(
-  Guid ProjectId,
-  string Name,
-  string? Description,
-  string ClientName,
-  IReadOnlyCollection<TimeSessionDto> TimeSessions);
+Guid ProjectId,
+string Name,
+string? Description,
+string? ClientName,
+IReadOnlyCollection<TimeSessionDto> TimeSessions);

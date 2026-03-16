@@ -48,7 +48,7 @@ var project = new Project(
 );
 
 ProjectRepository projectRepo = new ProjectRepository(context);
-await projectRepo.AddAsync(project);
+await projectRepo.AddAsync(project, CancellationToken.None);
 
 context.SaveChanges();
 

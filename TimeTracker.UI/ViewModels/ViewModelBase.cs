@@ -8,7 +8,7 @@ public abstract class ViewModelBase : ObservableObject
   private bool _isBusy;
   private string? _errorMessage;
   private string? _successMessage;
-  private CancellationTokenSource? _cancellationTokenSource;
+  private readonly CancellationTokenSource _cancellationTokenSource = new();
   private string Title { get; set; } = string.Empty;
 
   public bool IsBusy

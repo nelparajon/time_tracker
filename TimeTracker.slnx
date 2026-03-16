@@ -4,6 +4,19 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Folder Name="/.github/">
+    <File Path="copilot-context.md" />
+    <File Path="copilot-instructions.md" />
+  </Folder>
+  <Folder Name="/.github/skills/">
+    <File Path="arquitecture.md" />
+    <File Path="avalonia.md" />
+    <File Path="efcore.md" />
+    <File Path="skills.md" />
+    <File Path="testing.md" />
+    <File Path="timetracking-domain.md" />
+    <File Path="usecases.md" />
+  </Folder>
   <Folder Name="/Elementos de la solución/" />
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
